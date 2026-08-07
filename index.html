@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>19th Birthday✨🐱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+  
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/jpg" href="assets/icons/1.jpg">
+</head>
+<body>
+
+  <!-- Custom Glow Cursor -->
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="custom-cursor-follower" id="cursorFollower"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-content">
+      <div class="moon-loader">
+        <div class="cat-walking-loader">🐱</div>
+      </div>
+      <div class="sparkles-container">
+        <span class="sparkle">✨</span>
+        <span class="sparkle">💖</span>
+        <span class="sparkle">🌟</span>
+      </div>
+      <h2 class="loading-text">Preparing Soudeh's Magical Realm...</h2>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Animated Background Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Audio Controls & Elements -->
+  <div class="music-player-floating" id="musicPlayer">
+    <div class="vinyl-record" id="vinylRecord">
+      <div class="vinyl-center">🐾</div>
+    </div>
+    <div class="player-controls">
+      <button class="icon-btn" id="playPauseBtn" aria-label="Play or Pause Music">
+        <i class="fas fa-play" id="playIcon"></i>
+      </button>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5" aria-label="Volume Slider" />
+    </div>
+    <audio id="bgMusic" loop src="assets/music/birthday.m4a"></audio>
+    <audio id="meowSound" src="assets/music/meow.mp3"></audio>
+  </div>
+
+  <!-- Floating Surprise Trigger Button -->
+  <button class="surprise-floating-btn" id="surpriseBtn" aria-label="Surprise Magic">
+    <span>✨ Magic Surprise! 🎉</span>
+  </button>
+
+  <!-- Secret Cat Click Counter Floating Widget -->
+  <div class="secret-cat-widget" id="secretCatWidget" title="Click me 19 times for a secret gift!">
+    <span class="cat-emoji">🐱</span>
+    <span class="badge" id="catClickBadge">19</span>
+  </div>
+
+  <!-- Main Website Container -->
+  <main id="app-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="floating-decorations-container" id="heroDecorations"></div>
+      <div class="hero-moon">🌙</div>
+      <div class="glass-card hero-card">
+        <div class="cat-ears-decor">
+          <span class="ear ear-left"></span>
+          <span class="ear ear-right"></span>
+        </div>
+        <div class="floating-cat-hero">🐱✨</div>
+        <h1 class="hero-title">Happy Birthday <span class="gradient-text">Soudeh</span> ❤️</h1>
+        <p class="hero-subtitle">Welcome to your magical 19th birthday realm.</p>
+        
+        <!-- Countdown timer from 19 -->
+        <div class="countdown-container" id="countdownContainer">
+          <p class="countdown-label">Magical Birthday Countdown</p>
+          <div class="countdown-value" id="countdownNumber">19</div>
+        </div>
+
+        <button class="btn-primary hero-btn" id="startMagicBtn">
+          <span>Start The Magic ✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION: 19 REASONS YOU'RE AMAZING -->
+    <section class="section about-section" id="about">
+      <div class="section-header">
+        <h2 class="section-title">19 Reasons You're Amazing 🌸</h2>
+        <p class="section-subtitle">A collection of sweet traits that make Soudeh extraordinary.</p>
+      </div>
+      <div class="reasons-grid" id="reasonsGrid">
+        <!-- 19 Cards dynamically injected or listed -->
+      </div>
+    </section>
+
+    <!-- CAKE & BLOW CANDLES SECTION -->
+    <section class="section cake-section" id="cakeSection">
+      <div class="section-header">
+        <h2 class="section-title">Make A Birthday Wish 🎂</h2>
+        <p class="section-subtitle">Blow out all 19 candles on your magical 3-tier birthday cake!</p>
+      </div>
+      
+      <div class="cake-wrapper">
+        <div class="cake" id="birthdayCake">
+          <!-- Tier 3 Top -->
+          <div class="cake-tier tier-top">
+            <div class="candles-row" id="candlesRow">
+              <!-- 19 Candles generated dynamically -->
+            </div>
+            <div class="frosting"></div>
+          </div>
+          <!-- Tier 2 Middle -->
+          <div class="cake-tier tier-middle">
+            <div class="frosting"></div>
+          </div>
+          <!-- Tier 1 Bottom -->
+          <div class="cake-tier tier-bottom">
+            <div class="frosting"></div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+      </div>
+
+      <div class="cake-controls">
+        <button class="btn-primary" id="blowCandlesBtn">
+          <span>💨 Blow the Candles</span>
+        </button>
+        <div class="wish-message hidden" id="wishMessage">
+          <h3>🎉 Happy Birthday Soudeh ❤️ 🎉</h3>
+          <p>May all your dreams, magic, and happiness come true this year!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY SECTION & SLIDER -->
+    <section class="section gallery-section" id="gallery">
+      <div class="section-header">
+        <h2 class="section-title">Moments of Magic 📸</h2>
+        <p class="section-subtitle">A sparkling gallery of your favorite memories.</p>
+      </div>
+
+      <!-- Featured Image Slider -->
+      <div class="slider-container" id="sliderContainer">
+        <div class="slider-wrapper" id="sliderWrapper">
+          <div class="slide"><img src="assets/images/1.jpg" alt="Soudeh Memory 1" loading="lazy" /></div>
+          <div class="slide"><img src="assets/images/2.jpg" alt="Soudeh Memory 2" loading="lazy" /></div>
+          <div class="slide"><img src="assets/images/3.jpg" alt="Soudeh Memory 3" loading="lazy" /></div>
+          <div class="slide"><img src="assets/images/4.jpg" alt="Soudeh Memory 4" loading="lazy" /></div>
+          <div class="slide"><img src="assets/images/5.jpg" alt="Soudeh Memory 5" loading="lazy" /></div>
+          <div class="slide"><img src="assets/images/6.jpg" alt="Soudeh Memory 6" loading="lazy" /></div>
+        </div>
+        <button class="slider-btn prev-btn" id="sliderPrev" aria-label="Previous Slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-btn next-btn" id="sliderNext" aria-label="Next Slide"><i class="fas fa-chevron-right"></i></button>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-index="0">
+          <img src="assets/images/1.jpg" alt="Soudeh Memory 1" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item" data-index="1">
+          <img src="assets/images/2.jpg" alt="Soudeh Memory 2" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item" data-index="2">
+          <img src="assets/images/3.jpg" alt="Soudeh Memory 3" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item" data-index="3">
+          <img src="assets/images/4.jpg" alt="Soudeh Memory 4" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item" data-index="4">
+          <img src="assets/images/5.jpg" alt="Soudeh Memory 5" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item" data-index="5">
+          <img src="assets/images/6.jpg" alt="Soudeh Memory 6" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIRTHDAY LETTER SECTION -->
+    <section class="section letter-section" id="letter">
+      <div class="section-header">
+        <h2 class="section-title">A Special Letter For You ✉️</h2>
+        <p class="section-subtitle">Click the wax seal to open your birthday letter.</p>
+      </div>
+
+      <div class="envelope-container" id="envelopeContainer">
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+          <div class="letter-paper" id="letterPaper">
+            <div class="letter-content">
+              <h3 class="letter-heading">Dearest Soudeh, 💕</h3>
+              <p class="typing-text" id="typewriterText"></p>
+            </div>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-top"></div>
+          <div class="wax-seal" id="waxSeal">
+            <span>🐱</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CANVAS MINI GAME SECTION -->
+    <section class="section game-section" id="gameSection">
+      <div class="section-header">
+        <h2 class="section-title">Catch 19 Birthday Cakes! 🎮</h2>
+        <p class="section-subtitle">Guide the cute kitty using Arrow keys / Touch to collect 19 birthday cakes!</p>
+      </div>
+
+      <div class="game-wrapper">
+        <div class="game-hud">
+          <div class="score-board">Cakes Collected: <span id="gameScore">0</span> / 19</div>
+          <button class="btn-secondary" id="restartGameBtn">Restart Game 🔄</button>
+        </div>
+        <canvas id="gameCanvas" width="600" height="400"></canvas>
+        <div class="game-controls-mobile">
+          <button id="btnLeft"><i class="fas fa-arrow-left"></i></button>
+          <button id="btnUp"><i class="fas fa-arrow-up"></i></button>
+          <button id="btnDown"><i class="fas fa-arrow-down"></i></button>
+          <button id="btnRight"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-content">
+        <p>Made with Love ❤️ For Soudeh</p>
+        <div class="footer-cats">🐾 🐱 🐾</div>
+        <p class="copyright">Celebrating 19 Magical Years ✨<br>
+          A very small gift from your <b>taller</b> best-friend <b style="color: blueviolet;">Kourosh</b>
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous Image"><i class="fas fa-chevron-left"></i></button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Gallery Full Preview" />
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next Image"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <!-- SECRET GIFT POPUP MODAL -->
+  <div class="modal-overlay" id="secretModal">
+    <div class="glass-card modal-card">
+      <button class="modal-close" id="secretModalClose">&times;</button>
+      <div class="modal-icon">🎁🐱✨</div>
+      <h2>Secret Gift Unlocked!</h2>
+      <p class="secret-modal-text">
+        You collected the secret pookie point, Soudeh! You are officially the sweetest, most amazing 19-year-old in the universe. May your year be filled with infinite treats, warm hugs, purrs, and unending joy! 💖
+      </p>
+      <button class="btn-primary" id="secretModalClaimBtn">Claim Your Hug 🎀</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
